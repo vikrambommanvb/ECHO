@@ -1,0 +1,4 @@
+-keepattributes Signature,InnerClasses,EnclosingMethod
+-keepattributes SourceFile,LineNumberTable
+-keep class kotlinx.serialization.** { *; }
+-keepclassmembers class com.echo.app.data.ai.** { *; }

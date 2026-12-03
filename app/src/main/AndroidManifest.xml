@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Network is used solely for Groq AI calls when AI is enabled in Settings -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Requested on demand only when the user taps the Voice Note mic -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Requested on demand (API 33+) only when scheduling the first reminder -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Re-register local reminders after device reboot -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".EchoApplication"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher_echo"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/ic_launcher_echo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Echo">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".data.reminders.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".data.reminders.WaterActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".data.reminders.BootCompletedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
